@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Have Been Rickrolled</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #111, #222, #111);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+header {
+    padding: 40px 20px;
+}
+
+h1 {
+    font-size: 3.5rem;
+    color: #ff4444;
+    text-shadow: 0 0 20px rgba(255,68,68,0.7);
+}
+
+.subtitle {
+    margin-top: 10px;
+    color: #ccc;
+    font-size: 1.1rem;
+}
+
+.button-container {
+    margin: 20px 0;
+}
+
+.gif-container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(255,255,255,0.15);
+}
+
+.gif-container img {
+    width: 100%;
+    display: block;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    background: #ff4444;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #ff6666;
+}
+
+footer {
+    margin-top: 40px;
+    padding: 20px;
+    color: #aaa;
+}
+
+.emoji {
+    position: fixed;
+    top: -50px;
+    font-size: 35px;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 9999;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎵 You Have Been Rickrolled 🎵</h1>
+    <p class="subtitle">There was never another option.</p>
+</header>
+
+<audio id="rickSound">
+    <source src="epic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="button-container">
+    <button onclick="surprise()">😂 Click For Surprise 😂</button>
+</div>
+
+<div class="gif-container">
+    <img src="rickroll.gif" alt="Rickroll GIF">
+</div>
+
+<footer>
+    <p>By Shantanu Rana</p>
+</footer>
+
+<script>
+function surprise() {
+
+    const sound = document.getElementById("rickSound");
+    sound.currentTime = 0;
+    sound.play();
+
+    const emojis = ["😂", "🤣", "😆", "😹", "💀"];
+
+    for (let i = 0; i < 120; i++) {
+
+        const emoji = document.createElement("div");
+        emoji.classList.add("emoji");
+
+        emoji.innerHTML =
+            emojis[Math.floor(Math.random() * emojis.length)];
+
+        emoji.style.left = Math.random() * 100 + "vw";
+
+        emoji.style.fontSize =
+            (Math.random() * 30 + 25) + "px";
+
+        emoji.style.animationDuration =
+            (Math.random() * 3 + 2) + "s";
+
+        document.body.appendChild(emoji);
+
+        setTimeout(() => {
+            emoji.remove();
+        }, 5000);
+    }
+}
+</script>
+
+</body>
+</html>
